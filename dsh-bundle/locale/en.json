@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Bilibili Eyes",
+    "description": "Connects the universal Bilibili Eyes MCP server (UP profiles, space dynamics with comments/OCR/filtering, video metadata/subtitles/frames, async watch tasks) and adds a dedicated sidebar console panel. Requires Python 3.10+ with bilibili-eyes-universal[mcp] installed; optional OCR/media extras load lazily."
+  }
+}

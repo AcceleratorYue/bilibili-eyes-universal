@@ -1,0 +1,26 @@
+# Universal DSH bundle for Bilibili Eyes:
+# 1) Mounts the Python MCP server through the standard @deepseek-ai/dsh-mcp-client
+# 2) Mounts the Host RPC bridge + dedicated Web sidebar panel
+#
+# Customize pythonCommand / dataDir / SESSDATA via env or override this row in
+# your profile's cordis.patch.yml. Never commit plaintext secrets into patches.
+- insert:
+    - id: bilibili-eyes-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: bilibili
+        transport: stdio
+        command: !!js process.env.BILIBILI_EYES_PYTHON || 'python3'
+        args: ['-m', 'bilibili_eyes_mcp.server']
+        env:
+          BILIBILI_EYES_DATA_DIR: !!js process.env.BILIBILI_EYES_DATA_DIR || ''
+          BILIBILI_SESSDATA: !!js process.env.BILIBILI_SESSDATA || ''
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
+
+    - id: bilibili-eyes-panel
+      name: '@local/bilibili-eyes-dsh'
+      config:
+        pythonCommand: !!js process.env.BILIBILI_EYES_PYTHON || 'python3'
+        dataDir: !!js process.env.BILIBILI_EYES_DATA_DIR || ''
+        timeoutMs: 30000

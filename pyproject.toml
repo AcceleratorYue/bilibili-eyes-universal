@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bilibili-eyes-universal"
+version = "0.1.0"
+description = "Cross-host Bilibili perception core, CLI, and MCP server (video metadata/subtitles/comments/frames, UP profile, space dynamics with comments/OCR/filtering, task store)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "AcceleratorYue" }]
+keywords = ["bilibili", "mcp", "deepseek-harness", "dsh", "ocr", "subtitles", "dynamics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+# Core has ZERO binary dependencies (pure Python standard library!).
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.10,<2"]
+media = ["imageio-ffmpeg>=0.4", "Pillow>=10"]
+ocr = ["rapidocr_onnxruntime>=1.3", "Pillow>=10"]
+qr = ["qrcode>=7.4", "Pillow>=10"]
+all = [
+    "mcp>=1.10,<2",
+    "imageio-ffmpeg>=0.4",
+    "Pillow>=10",
+    "rapidocr_onnxruntime>=1.3",
+    "qrcode>=7.4",
+]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/AcceleratorYue/bilibili-eyes-universal"
+Repository = "https://github.com/AcceleratorYue/bilibili-eyes-universal"
+
+[project.scripts]
+bilibili-eyes-mcp = "bilibili_eyes_mcp.server:main"
+bilibili-eyes-cli = "bilibili_eyes_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F821", "F823", "F841"]

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    name: Python ${{ matrix.python-version }} (core / mcp / cli)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package with MCP extra
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[mcp,dev]"
+      - name: Static checks
+        run: |
+          ruff check src tests
+          python -m py_compile src/bilibili_eyes_core/*.py src/bilibili_eyes_mcp/*.py tests/test_universal.py
+      - name: Run universal tests (without astrbot)
+        run: python tests/test_universal.py
+      - name: Verify CLI entrypoint
+        run: bilibili-eyes-cli status
+
+  dsh-bundle:
+    name: DSH bundle syntax & manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JS syntax & JSON manifests
+        run: |
+          node --check dsh-bundle/index.js
+          node --check dsh-bundle/client.js
+          node -e "for (const p of ['dsh-bundle/package.json','dsh-bundle/locale/en.json','dsh-bundle/locale/zh.json']) { JSON.parse(require('fs').readFileSync(p,'utf8')); console.log('OK', p); }"
