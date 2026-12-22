@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Bilibili Eyes",
-    "description": "Connects the universal Bilibili Eyes MCP server (UP profiles, space dynamics with comments/OCR/filtering, video metadata/subtitles/frames, async watch tasks) and adds a dedicated sidebar console panel. Requires Python 3.10+ with bilibili-eyes-universal[mcp] installed; optional OCR/media extras load lazily."
+    "description": "Connects the universal Bilibili Eyes MCP server and adds a Bilibili Eyes sidebar panel (Overview, Tasks, Dynamics, Notes cache). Requires Python 3.10+ with bilibili-eyes-universal[mcp] installed; optional OCR/media extras load lazily. Data is read from public Bilibili APIs using BILIBILI_SESSDATA or local credentials.json (space dynamics, full comments, and AI subtitles require login). Configure pythonCommand and dataDir via env or bundle config."
   }
 }

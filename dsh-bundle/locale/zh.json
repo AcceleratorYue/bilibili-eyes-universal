@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "B站之眼",
-    "description": "接入通用版 B站之眼 MCP 服务（UP 主页、空间动态/评论/OCR/类型筛选、视频字幕与单帧截图、异步观看任务），并在左侧栏提供专属控制台面板。需预先在 Python 3.10+ 环境安装 bilibili-eyes-universal[mcp]；OCR/ffmpeg 等重依赖按需懒加载。数据仅从 B站公开接口读取，凭据仅通过环境变量 BILIBILI_SESSDATA 或本地 credentials.json 注入。"
+    "description": "接入通用版 B站之眼 MCP 服务，并在左侧栏提供「B站之眼」控制台面板（概览 / 任务 / 读动态 / 笔记缓存）。需预先在 Python 3.10+ 环境安装 bilibili-eyes-universal[mcp]；OCR/ffmpeg 等重依赖按需懒加载。数据仅从 B站公开接口读取，凭据仅通过环境变量 BILIBILI_SESSDATA 或本地 credentials.json 注入（空间动态、完整评论与 AI 字幕需登录态）；可通过环境变量或 Bundle 配置项指定 pythonCommand 与 dataDir。"
   }
 }

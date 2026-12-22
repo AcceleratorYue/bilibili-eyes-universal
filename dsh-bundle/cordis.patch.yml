@@ -10,7 +10,7 @@
       config:
         serverName: bilibili
         transport: stdio
-        command: !!js process.env.BILIBILI_EYES_PYTHON || 'python3'
+        command: !!js process.env.BILIBILI_EYES_PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
         args: ['-m', 'bilibili_eyes_mcp.server']
         env:
           BILIBILI_EYES_DATA_DIR: !!js process.env.BILIBILI_EYES_DATA_DIR || ''
@@ -21,6 +21,6 @@
     - id: bilibili-eyes-panel
       name: '@local/bilibili-eyes-dsh'
       config:
-        pythonCommand: !!js process.env.BILIBILI_EYES_PYTHON || 'python3'
+        pythonCommand: !!js process.env.BILIBILI_EYES_PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
         dataDir: !!js process.env.BILIBILI_EYES_DATA_DIR || ''
         timeoutMs: 30000
